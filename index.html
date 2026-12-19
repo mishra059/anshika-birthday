@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday Anshika ❤️</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #240046, #5a189a, #ff70a6);
+    color: white;
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* INTRO SCREEN */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+
+    background: linear-gradient(
+        135deg,
+        #240046,
+        #9d4edd,
+        #ff70a6
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+#intro h1 {
+    font-size: clamp(35px, 8vw, 65px);
+    margin-bottom: 20px;
+}
+
+#intro p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+button {
+    border: none;
+    padding: 15px 28px;
+    border-radius: 50px;
+
+    background: white;
+    color: #9d174d;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+/* MAIN WEBSITE */
+
+#main {
+    display: none;
+    padding: 40px 15px 60px;
+
+    max-width: 850px;
+    margin: auto;
+
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: clamp(32px, 7vw, 55px);
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* CAKE */
+
+.cake {
+    font-size: 110px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* BIRTHDAY LETTER */
+
+.letter {
+    background: rgba(255,255,255,.13);
+
+    backdrop-filter: blur(12px);
+
+    border: 1px solid rgba(255,255,255,.25);
+
+    padding: 30px;
+
+    border-radius: 25px;
+
+    margin: 35px auto;
+
+    text-align: left;
+
+    line-height: 1.9;
+
+    font-size: 16px;
+
+    box-shadow: 0 10px 35px rgba(0,0,0,.2);
+}
+
+.letter h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #ffe0ef;
+}
+
+.letter p {
+    margin-bottom: 17px;
+}
+
+.signature {
+    text-align: right;
+    font-weight: bold;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+/* MUSIC PLAYER */
+
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 15px;
+
+    z-index: 20;
+
+    background: rgba(255,255,255,.95);
+
+    color: #9d174d;
+
+    padding: 12px 18px;
+
+    border-radius: 50px;
+
+    box-shadow: 0 5px 20px rgba(0,0,0,.25);
+
+    display: none;
+
+    align-items: center;
+    gap: 10px;
+}
+
+.music-player button {
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+.music-text {
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* FLOATING HEARTS */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+
+    animation: floatUp linear infinite;
+
+    pointer-events: none;
+    z-index: 2;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* CONFETTI */
+
+canvas {
+    position: fixed;
+    inset: 0;
+
+    pointer-events: none;
+
+    z-index: 5;
+}
+
+/* FOOTER */
+
+.footer {
+    margin-top: 30px;
+    font-size: 18px;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media(max-width:600px) {
+
+    #main {
+        padding: 30px 14px;
+    }
+
+    .letter {
+        padding: 22px 18px;
+        font-size: 15px;
+    }
+
+    .cake {
+        font-size: 85px;
+    }
+
+    .subtitle {
+        font-size: 16px;
+    }
+
+    .music-player {
+        bottom: 12px;
+        right: 10px;
+        padding: 9px 12px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- CONFETTI CANVAS -->
+
+<canvas id="confetti"></canvas>
+
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="birthdayMusic" loop preload="auto">
+    <source src="birthday-song.mp3" type="audio/mpeg">
+</audio>
+
+
+<!-- INTRO SCREEN -->
+
+<div id="intro">
+
+    <h1>Hey Anshika! ❤️</h1>
+
+    <p>
+        Someone has a little surprise waiting for you...
+    </p>
+
+    <button onclick="openSurprise()">
+        Open Your Surprise 💌
+    </button>
+
+</div>
+
+
+<!-- MAIN BIRTHDAY WEBSITE -->
+
+<div id="main">
+
+    <h1>Happy Birthday Anshika! 🎉</h1>
+
+    <p class="subtitle">
+        Today is all about you. Keep smiling, always! ❤️
+    </p>
+
+    <div class="cake">
+        🎂
+    </div>
+
+    <h2>Make a Wish! ✨</h2>
+
+
+    <!-- MUSIC MESSAGE -->
+
+    <p style="margin-top:25px; color:#ffe0ef;">
+
+        Aaj ka din sirf tumhara hai...
+        aur ye gaana bhi! ❤️
+
+    </p>
+
+
+    <!-- PERSONAL LETTER -->
+
+    <div class="letter">
+
+        <h2>A Little Something For You ❤️</h2>
+
+        <p>Hi Anshika,</p>
+
+        <p>
+            How are you? I hope you are doing well.
+        </p>
+
+        <p>
+            But wait, let me wish you a very,
+            very Happy Birthday first! ❤️
+        </p>
+
+        <p>
+            Don't you think this is getting a little
+            too formal? Woh bhi tumhare saath! 😂
+        </p>
+
+        <p>
+            Toh achha suno, tumhe tumhare janamdin
+            ki bahut saari shubhkamnayein.
+        </p>
+
+        <p>
+            Tumse milkar jaana ki kisi ka hona kya hota hai,
+            kisi ki fikr karna kya hota hai aur bina kisi
+            wajah ke kisi ke chehre par smile dekhne ki
+            khwahish rakhna kya hota hai.
+        </p>
+
+        <p>
+            I hope you always keep smiling and achieve
+            everything you have ever dreamed of.
+        </p>
+
+        <p>
+            You deserve all the happiness in this world.
+            Never change the beautiful person you are.
+        </p>
+
+        <p>
+            I really wish that your life is always filled
+            with love, laughter and beautiful memories.
+        </p>
+
+        <p>
+            Once again, Happy Birthday! ❤️
+        </p>
+
+        <div class="signature">
+
+            Lots of Love ❤️
+
+        </div>
+
+    </div>
+
+
+    <h2>Once Again, Happy Birthday! 🎂</h2>
+
+    <p class="footer">
+
+        Keep smiling. You are special! ❤️
+
+    </p>
+
+</div>
+
+
+<!-- FLOATING MUSIC PLAYER -->
+
+<div class="music-player" id="musicPlayer">
+
+    <div class="music-text">
+        🎵 Baar Baar Din Ye Aaye
+    </div>
+
+    <button onclick="toggleMusic()" id="musicButton">
+        ⏸ Pause
+    </button>
+
+</div>
+
+
+<script>
+
+/* OPEN SURPRISE */
+
+function openSurprise() {
+
+    document.getElementById("intro").style.display = "none";
+
+    document.getElementById("main").style.display = "block";
+
+    document.getElementById("musicPlayer").style.display = "flex";
+
+    startConfetti();
+
+    createHearts();
+
+    const music = document.getElementById("birthdayMusic");
+
+    music.play().then(() => {
+
+        document.getElementById("musicButton").innerHTML = "⏸ Pause";
+
+    }).catch(() => {
+
+        document.getElementById("musicButton").innerHTML = "▶ Play";
+
+    });
+
+}
+
+
+/* MUSIC PLAY / PAUSE */
+
+function toggleMusic() {
+
+    const music = document.getElementById("birthdayMusic");
+
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+
+        music.play();
+
+        button.innerHTML = "⏸ Pause";
+
+    } else {
+
+        music.pause();
+
+        button.innerHTML = "▶ Play";
+
+    }
+
+}
+
+
+/* FLOATING HEARTS */
+
+function createHearts() {
+
+    setInterval(() => {
+
+        const heart = document.createElement("div");
+
+        heart.className = "heart";
+
+        heart.innerHTML = ["❤️","💗","💕","💖","✨"][
+            Math.floor(Math.random() * 5)
+        ];
+
+        heart.style.left = Math.random() * 100 + "vw";
+
+        heart.style.fontSize = (15 + Math.random() * 25) + "px";
+
+        heart.style.animationDuration = (4 + Math.random() * 5) + "s";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 9000);
+
+    }, 350);
+
+}
+
+
+/* CONFETTI ANIMATION */
+
+const canvas = document.getElementById("confetti");
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+
+    canvas.width = window.innerWidth;
+
+    canvas.height = window.innerHeight;
+
+}
+
+window.addEventListener("resize", resizeCanvas);
+
+resizeCanvas();
+
+
+function startConfetti() {
+
+    particles = [];
+
+    for (let i = 0; i < 180; i++) {
+
+        particles.push({
+
+            x: Math.random() * canvas.width,
+
+            y: Math.random() * canvas.height - canvas.height,
+
+            size: Math.random() * 8 + 3,
+
+            speed: Math.random() * 4 + 2,
+
+            angle: Math.random() * 360,
+
+            rotation: Math.random() * 10,
+
+            color: [
+
+                "#ff4d6d",
+
+                "#ffd166",
+
+                "#ffffff",
+
+                "#c77dff",
+
+                "#ff85a1"
+
+            ][Math.floor(Math.random() * 5)]
+
+        });
+
+    }
+
+    animateConfetti();
+
+}
+
+
+function animateConfetti() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    particles.forEach(p => {
+
+        ctx.save();
+
+        ctx.translate(p.x, p.y);
+
+        ctx.rotate(p.angle * Math.PI / 180);
+
+        ctx.fillStyle = p.color;
+
+        ctx.fillRect(
+            -p.size / 2,
+            -p.size / 2,
+            p.size,
+            p.size
+        );
+
+        ctx.restore();
+
+        p.y += p.speed;
+
+        p.x += Math.sin(p.angle) * 1.5;
+
+        p.angle += p.rotation;
+
+        if (p.y > canvas.height) {
+
+            p.y = -10;
+
+            p.x = Math.random() * canvas.width;
+
+        }
+
+    });
+
+    requestAnimationFrame(animateConfetti);
+
+}
+
+</script>
+
+</body>
+
+</html>
